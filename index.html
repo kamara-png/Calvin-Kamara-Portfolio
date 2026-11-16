@@ -25,8 +25,20 @@
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="STASHER — Calvin Kamara, Graphic Designer & Game Developer" />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="Calvin Kamara — Graphic Designer & Game Developer"
+    />
+    <meta
+      name="twitter:description"
+      content="Brand Identity • Posters • 3D & Game Dev • UX/UI • Videography. Nairobi / Remote."
+    />
     <meta name="twitter:image" content="./IMAGES/stasher-social.jpg" />
     <meta name="theme-color" content="#17212b" />
+    <!-- NOTE: og:image / twitter:image should become absolute URLs (https://yourdomain/IMAGES/stasher-social.jpg) once the production domain is final, otherwise link previews can break. -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://unpkg.com" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -596,7 +608,7 @@
       <div class="glass lab-panel">
         <div class="lab-head">
           <div>
-            <div class="section-label">Labs</div>
+            <div class="section-label">Labs <span class="lab-count">3 case studies</span></div>
             <h2 class="section-title-left">Selected work &amp; experiments.</h2>
             <p class="about-text">
               A Blender case study plus two mobile apps I designed and shipped
@@ -614,10 +626,13 @@
           <a
             class="glass-card lab-card lab-card--featured"
             href="project-details.html"
+            aria-label="Porsche Realism Redesign — Blender 3D case study"
           >
             <div class="lab-card-img">
+              <span class="project-thumb-badge">Featured</span>
               <img
                 loading="lazy"
+                decoding="async"
                 src="./IMAGES/Porsche studio.webp"
                 alt="Porsche realism redesign — Blender 3D render study"
               />
@@ -629,14 +644,21 @@
                 Ground-up automotive scene: proportion blocking, materials,
                 lighting and hero renders for a luxury concept.
               </p>
-              <span class="project-open-btn"> View case study </span>
+              <div class="project-tags">
+                <span class="project-tag">Blender</span>
+                <span class="project-tag">Cycles</span>
+                <span class="project-tag">PBR</span>
+                <span class="project-tag">Studio Lighting</span>
+              </div>
+              <span class="project-open-btn">View case study <span aria-hidden="true">→</span></span>
             </div>
           </a>
 
-          <a class="glass-card lab-card" href="budgeter-case-study.html">
+          <a class="glass-card lab-card" href="budgeter-case-study.html" aria-label="Budgeter — expense and budget tracker case study">
             <div class="lab-card-img">
               <img
                 loading="lazy"
+                decoding="async"
                 src="./IMAGES/budgeter-app.svg"
                 alt="Budgeter expense and budget tracker app shown on two phones"
               />
@@ -655,14 +677,15 @@
                 <span class="project-tag">Zustand</span>
                 <span class="project-tag">Charts</span>
               </div>
-              <span class="project-open-btn">View case study</span>
+              <span class="project-open-btn">View case study <span aria-hidden="true">→</span></span>
             </div>
           </a>
 
-          <a class="glass-card lab-card" href="tendo-case-study.html">
+          <a class="glass-card lab-card" href="tendo-case-study.html" aria-label="Tendo — habit, todo and streak tracker case study">
             <div class="lab-card-img">
               <img
                 loading="lazy"
+                decoding="async"
                 src="./IMAGES/tendo-app.svg"
                 alt="Tendo habit, todo and streak tracker app shown on two phones"
               />
@@ -681,7 +704,7 @@
                 <span class="project-tag">Notifications</span>
                 <span class="project-tag">Jest</span>
               </div>
-              <span class="project-open-btn">View case study</span>
+              <span class="project-open-btn">View case study <span aria-hidden="true">→</span></span>
             </div>
           </a>
         </div>
