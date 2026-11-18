@@ -6,7 +6,11 @@
     <link rel="icon" type="image/png" sizes="32x32" href="./IMAGES/favicon-32.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="./IMAGES/favicon-192.png" />
     <link rel="apple-touch-icon" href="./IMAGES/apple-touch-icon.png" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <meta name="color-scheme" content="dark" />
     <meta
       name="description"
       content="Calvin Kamara , Nairobi-based Graphic Designer & Game Development student specialising in Brand Identity, Posters, 3D, UX/UI and Videography."
@@ -20,7 +24,8 @@
       content="Brand Identity • Posters • 3D & Game Dev • UX/UI • Videography. Nairobi / Remote."
     />
     <meta property="og:type" content="website" />
-    <meta property="og:image" content="./IMAGES/stasher-social.jpg" />
+    <meta property="og:url" content="https://kamara-png.github.io/Calvin-Kamara-Portfolio/" />
+    <meta property="og:image" content="https://kamara-png.github.io/Calvin-Kamara-Portfolio/IMAGES/stasher-social.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="STASHER — Calvin Kamara, Graphic Designer & Game Developer" />
@@ -33,12 +38,8 @@
       name="twitter:description"
       content="Brand Identity • Posters • 3D & Game Dev • UX/UI • Videography. Nairobi / Remote."
     />
-    <meta name="twitter:image" content="./IMAGES/stasher-social.jpg" />
+    <meta name="twitter:image" content="https://kamara-png.github.io/Calvin-Kamara-Portfolio/IMAGES/stasher-social.jpg" />
     <meta name="theme-color" content="#17212b" />
-    <!-- NOTE: og:image / twitter:image should become absolute URLs (https://yourdomain/IMAGES/stasher-social.jpg) once the production domain is final, otherwise link previews can break. -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="preconnect" href="https://unpkg.com" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -64,13 +65,9 @@
         ]
       }
     </script>
+    <link rel="stylesheet" href="fonts.css" />
     <link rel="stylesheet" href="style.css" />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap"
-      rel="stylesheet"
-    />
-    <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css" />
-    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+      <link rel="canonical" href="https://kamara-png.github.io/Calvin-Kamara-Portfolio/" />
   </head>
 
   <body>
@@ -83,6 +80,7 @@
       role="dialog"
       aria-modal="true"
       aria-label="Image viewer"
+      aria-hidden="true"
     >
       <button
         class="lightbox-close"
@@ -109,7 +107,6 @@
         <img
           class="lightbox-img"
           id="lightbox-img"
-          src=""
           alt="Expanded portfolio artwork"
         />
         <figcaption class="lightbox-caption" id="lightbox-caption"></figcaption>
@@ -120,22 +117,24 @@
     </div>
 
     <!-- Dropdown Menu (mobile) -->
-    <div class="dropdown-menu" id="dropdown-menu">
+    <nav
+      class="dropdown-menu"
+      id="dropdown-menu"
+      aria-label="Mobile"
+      aria-hidden="true"
+    >
       <ul>
-        <li><a href="#about" onclick="closeDropdown()">About</a></li>
-        <li><a href="#lab" onclick="closeDropdown()">Labs</a></li>
-        <li><a href="#posters" onclick="closeDropdown()">Poster Art</a></li>
-        <li><a href="#logos" onclick="closeDropdown()">Logos</a></li>
-        <li>
-          <a href="#album-covers" onclick="closeDropdown()">Album Covers</a>
-        </li>
-        <li><a href="#print-work" onclick="closeDropdown()">Print Work</a></li>
-        <li><a href="#mock-ups" onclick="closeDropdown()">Mock Ups</a></li>
-        <li><a href="#promos" onclick="closeDropdown()">Promos</a></li>
-        <!-- PRICES HIDDEN per feedback — uncomment to restore Services link <li><a href="#services" onclick="closeDropdown()">Services</a></li> -->
-        <li><a href="#contact" onclick="closeDropdown()">Contact Me</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#lab">Labs</a></li>
+        <li><a href="#posters">Poster Art</a></li>
+        <li><a href="#logos">Logos</a></li>
+        <li><a href="#album-covers">Album Covers</a></li>
+        <li><a href="#print-work">Print Work</a></li>
+        <li><a href="#mock-ups">Mock Ups</a></li>
+        <li><a href="#promos">Promos</a></li>
+        <li><a href="#contact">Contact Me</a></li>
       </ul>
-    </div>
+    </nav>
 
     <!-- Hamburger (mobile only) -->
     <button
@@ -179,7 +178,6 @@
           <li><a href="#print-work">Print Work</a></li>
           <li><a href="#mock-ups">Mock Ups</a></li>
           <li><a href="#promos">Promos</a></li>
-          <!-- PRICES HIDDEN per feedback — uncomment to restore Services link <li><a href="#services">Services</a></li> -->
         </ul>
         <a href="#contact" class="nav-contact-btn">Contact Me</a>
       </div>
@@ -187,7 +185,7 @@
 
     <!-- Hero -->
     <section class="hero">
-      <div class="glass hero-card" data-aos="fade-up">
+      <div class="glass hero-card">
         <div class="hero-left">
           <h1 class="hero-title">
             Calvin Kamara
@@ -196,15 +194,7 @@
             >
           </h1>
           <p>Brand Identity • Posters • UX / UI • Videography</p>
-          <button
-            onclick="
-              document
-                .getElementById('contact')
-                .scrollIntoView({ behavior: 'smooth' })
-            "
-          >
-            Contact Me
-          </button>
+          <a class="hero-cta" href="#contact">Contact Me</a>
         </div>
         <div class="hero-divider"></div>
         <div class="hero-right">
@@ -233,7 +223,7 @@
     </section>
 
     <!-- About / Journey -->
-    <section id="about" class="about-section" data-aos="fade-up">
+    <section id="about" class="about-section">
       <div class="glass about-card">
         <div class="about-head">
           <div class="section-label">About</div>
@@ -241,8 +231,7 @@
             Designer first,<br />building toward games.
           </h2>
         </div>
-        <div class="reveal">
-          <!-- Professional portrait — add your photo at IMAGES/profile.webp to replace placeholder -->
+        <div>
           <figure class="about-photo">
             <div class="about-photo-frame">
               <img
@@ -328,7 +317,7 @@
         </div>
 
         <!-- Brand story — the raccoon mascot + why the logo looks like this -->
-        <div class="brand-story reveal">
+        <div class="brand-story">
           <figure class="brand-story-art">
             <img
               src="./IMAGES/stasher-mascot.svg"
@@ -375,7 +364,7 @@
     </section>
 
     <!-- Tools I use Slider -->
-    <section class="partners-section" data-aos="fade-up">
+    <section class="partners-section">
       <div class="section-title">
         <h3>Tools I Work With</h3>
       </div>
@@ -458,6 +447,9 @@
               <img src="./SVG's/fig.svg" alt="Figma" />
             </div>
             <div class="logo-item">
+              <img src="./SVG's/html5.svg" alt="HTML5" />
+            </div>
+            <div class="logo-item">
               <img src="./SVG's/typescript.svg" alt="TypeScript" />
             </div>
             <div class="logo-item">
@@ -475,7 +467,7 @@
     </section>
 
     <!-- Testimonials -->
-    <section class="testimonials-section" data-aos="fade-up">
+    <section class="testimonials-section">
       <div class="section-title">
         <h3>What Clients Say</h3>
       </div>
@@ -487,7 +479,13 @@
         >
           &#8592;
         </button>
-        <div class="testimonials-grid testi-track" id="testi-track">
+        <div
+          class="testimonials-grid testi-track"
+          id="testi-track"
+          role="region"
+          aria-label="Client testimonials"
+          tabindex="0"
+        >
           <div class="testimonial-card glass">
             <p class="testimonial-text">
               "Calvin completely transformed our brand. The logo he designed for
@@ -561,7 +559,7 @@
     </section>
 
     <!-- Project Cards -->
-    <section class="projects" data-aos="fade-up">
+    <section class="projects">
       <div class="glass card">
         <h3>Q Lounge</h3>
         <p class="card-category">
@@ -603,46 +601,68 @@
       </div>
     </section>
 
-    <!-- Labs (featured case study + app case studies) -->
-    <section id="lab" class="about-section" data-aos="fade-up">
+    <!-- Labs (featured 3D study + shipped app case studies) -->
+    <section id="lab" class="labs-section">
       <div class="glass lab-panel">
-        <div class="lab-head">
-          <div>
-            <div class="section-label">Labs <span class="lab-count">3 case studies</span></div>
-            <h2 class="section-title-left">Selected work &amp; experiments.</h2>
-            <p class="about-text">
-              A Blender case study plus two mobile apps I designed and shipped
-              end to end.
-            </p>
-            <div class="about-tags">
-              <span class="project-tag">UX / UI</span>
-              <span class="project-tag">Expo / React Native</span>
-              <span class="project-tag">TypeScript</span>
+        <header class="lab-head">
+          <div class="lab-heading">
+            <div class="section-label">
+              Labs
+              <span class="lab-count">03 case studies</span>
             </div>
+            <h2 class="section-title-left">Ideas, built out loud.</h2>
+            <p class="about-text">
+              Finished experiments across 3D, product design and code. Open a
+              case study to see the thinking, process and final result.
+            </p>
           </div>
-        </div>
+
+          <dl class="lab-stats" aria-label="Labs overview">
+            <div>
+              <dt>Medium</dt>
+              <dd>3D &amp; App</dd>
+            </div>
+            <div>
+              <dt>Focus</dt>
+              <dd>End to end</dd>
+            </div>
+            <div>
+              <dt>Stack</dt>
+              <dd>Blender · Expo</dd>
+            </div>
+          </dl>
+        </header>
 
         <div class="lab-cards">
-          <a
-            class="glass-card lab-card lab-card--featured"
-            href="project-details.html"
-            aria-label="Porsche Realism Redesign — Blender 3D case study"
-          >
-            <div class="lab-card-img">
-              <span class="project-thumb-badge">Featured</span>
+          <article class="glass-card lab-card lab-card--featured">
+            <a
+              class="lab-card-media"
+              href="project-details.html"
+              data-lightbox
+              aria-label="Expand the Porsche Realism Redesign image"
+            >
               <img
                 loading="lazy"
                 decoding="async"
                 src="./IMAGES/Porsche studio.webp"
-                alt="Porsche realism redesign — Blender 3D render study"
+                alt="Porsche realism redesign — Blender 3D studio render"
               />
-            </div>
+              <span class="lab-media-action" aria-hidden="true">
+                Expand image <span>↗</span>
+              </span>
+            </a>
             <div class="lab-card-body">
-              <div class="project-cat">Blender • 3D Car Realism Study</div>
-              <div class="project-name">Porsche Realism Redesign</div>
+              <div class="lab-meta">
+                <span class="lab-index">01</span>
+                <span class="project-cat">Blender · 3D Realism</span>
+                <span class="lab-status">Featured</span>
+              </div>
+              <h3 class="project-name">
+                <a href="project-details.html">Porsche Realism Redesign</a>
+              </h3>
               <p class="project-desc">
-                Ground-up automotive scene: proportion blocking, materials,
-                lighting and hero renders for a luxury concept.
+                A ground-up automotive scene built for believable proportion,
+                clean reflections and a showroom-ready hero shot.
               </p>
               <div class="project-tags">
                 <span class="project-tag">Blender</span>
@@ -650,26 +670,40 @@
                 <span class="project-tag">PBR</span>
                 <span class="project-tag">Studio Lighting</span>
               </div>
-              <span class="project-open-btn">View case study <span aria-hidden="true">→</span></span>
+              <a class="project-open-btn" href="project-details.html">
+                View case study <span aria-hidden="true">→</span>
+              </a>
             </div>
-          </a>
+          </article>
 
-          <a class="glass-card lab-card" href="budgeter-case-study.html" aria-label="Budgeter — expense and budget tracker case study">
-            <div class="lab-card-img">
+          <article class="glass-card lab-card">
+            <a
+              class="lab-card-media lab-card-media--app"
+              href="budgeter-case-study.html"
+              data-lightbox
+              aria-label="Expand the Budgeter app screenshots"
+            >
               <img
                 loading="lazy"
                 decoding="async"
                 src="./IMAGES/budgeter-app.svg"
-                alt="Budgeter expense and budget tracker app shown on two phones"
+                alt="Budgeter expense and budget tracker app screens"
               />
-            </div>
+              <span class="lab-media-action" aria-hidden="true">
+                Expand image <span>↗</span>
+              </span>
+            </a>
             <div class="lab-card-body">
-              <div class="project-cat">Mobile App • Expo / React Native</div>
-              <div class="project-name">Budgeter</div>
+              <div class="lab-meta">
+                <span class="lab-index">02</span>
+                <span class="project-cat">Mobile App · Expo</span>
+              </div>
+              <h3 class="project-name">
+                <a href="budgeter-case-study.html">Budgeter</a>
+              </h3>
               <p class="project-desc">
-                A local-first expense and budget tracker: transactions,
-                per-category monthly budgets, donut and bar charts and dark
-                mode, all stored on device.
+                A local-first money tracker with monthly budgets, filters and
+                charts. No account, no server, all stored on device.
               </p>
               <div class="project-tags">
                 <span class="project-tag">Expo Router</span>
@@ -677,26 +711,40 @@
                 <span class="project-tag">Zustand</span>
                 <span class="project-tag">Charts</span>
               </div>
-              <span class="project-open-btn">View case study <span aria-hidden="true">→</span></span>
+              <a class="project-open-btn" href="budgeter-case-study.html">
+                View case study <span aria-hidden="true">→</span>
+              </a>
             </div>
-          </a>
+          </article>
 
-          <a class="glass-card lab-card" href="tendo-case-study.html" aria-label="Tendo — habit, todo and streak tracker case study">
-            <div class="lab-card-img">
+          <article class="glass-card lab-card">
+            <a
+              class="lab-card-media lab-card-media--app"
+              href="tendo-case-study.html"
+              data-lightbox
+              aria-label="Expand the Tendo app screenshots"
+            >
               <img
                 loading="lazy"
                 decoding="async"
                 src="./IMAGES/tendo-app.svg"
-                alt="Tendo habit, todo and streak tracker app shown on two phones"
+                alt="Tendo habit, todo and streak tracker app screens"
               />
-            </div>
+              <span class="lab-media-action" aria-hidden="true">
+                Expand image <span>↗</span>
+              </span>
+            </a>
             <div class="lab-card-body">
-              <div class="project-cat">Mobile App • Expo / React Native</div>
-              <div class="project-name">Tendo</div>
+              <div class="lab-meta">
+                <span class="lab-index">03</span>
+                <span class="project-cat">Mobile App · Expo</span>
+              </div>
+              <h3 class="project-name">
+                <a href="tendo-case-study.html">Tendo</a>
+              </h3>
               <p class="project-desc">
-                A calm habit, todo and streak tracker with custom alarm
-                reminders, notes, statistics and a heatmap, plus six themes and
-                a custom accent system.
+                A calm habit and todo tracker with alarm reminders, streak
+                stats, notes and a theme system that adapts to you.
               </p>
               <div class="project-tags">
                 <span class="project-tag">Expo Router</span>
@@ -704,16 +752,18 @@
                 <span class="project-tag">Notifications</span>
                 <span class="project-tag">Jest</span>
               </div>
-              <span class="project-open-btn">View case study <span aria-hidden="true">→</span></span>
+              <a class="project-open-btn" href="tendo-case-study.html">
+                View case study <span aria-hidden="true">→</span>
+              </a>
             </div>
-          </a>
+          </article>
         </div>
       </div>
     </section>
 
     <!-- Poster Art -->
     <section id="posters" class="panel">
-      <div class="glass-section masonry-section" data-aos="fade-up">
+      <div class="glass-section masonry-section">
         <h2 class="gallery-title">Poster Art</h2>
         <div class="masonry-grid">
           <div class="masonry-item">
@@ -970,7 +1020,7 @@
 
     <!-- Logos -->
     <section id="logos" class="panel">
-      <div class="glass-section masonry-section" data-aos="fade-up">
+      <div class="glass-section masonry-section">
         <h2 class="gallery-title">Logos</h2>
         <div class="masonry-grid">
           <div class="masonry-item">
@@ -1155,7 +1205,7 @@
 
     <!-- Album Covers -->
     <section id="album-covers" class="panel">
-      <div class="glass-section masonry-section" data-aos="fade-up">
+      <div class="glass-section masonry-section">
         <h2 class="gallery-title">Album Covers</h2>
         <div class="masonry-grid">
           <div class="masonry-item">
@@ -1268,7 +1318,7 @@
 
     <!-- Print Work -->
     <section id="print-work" class="panel">
-      <div class="glass-section masonry-section" data-aos="fade-up">
+      <div class="glass-section masonry-section">
         <h2 class="gallery-title">Print Work</h2>
         <div class="masonry-grid">
           <div class="masonry-item">
@@ -1301,7 +1351,7 @@
 
     <!-- Mock Ups -->
     <section id="mock-ups" class="panel">
-      <div class="glass-section masonry-section" data-aos="fade-up">
+      <div class="glass-section masonry-section">
         <h2 class="gallery-title">Mock Ups</h2>
         <div class="masonry-grid">
           <div class="masonry-item">
@@ -1415,7 +1465,7 @@
 
     <!-- Promos -->
     <section id="promos" class="panel">
-      <div class="glass-section masonry-section" data-aos="fade-up">
+      <div class="glass-section masonry-section">
         <h2 class="gallery-title">Promos</h2>
         <div class="masonry-grid">
           <div class="masonry-item">
@@ -1470,68 +1520,8 @@
       </div>
     </section>
 
-    <!-- PRICES HIDDEN per professional feedback — uncomment to restore Services & Pricing (kept, not deleted)
-    <section id="services" class="services-section" data-aos="fade-up">
-      <div class="section-title">
-        <h3>Services & Pricing</h3>
-      </div>
-      <div class="services-grid">
-        <div class="service-card">
-          <div class="service-icon">✦</div>
-          <h3>Basic</h3>
-          <p class="service-subtitle">Perfect for startups &amp; individuals</p>
-          <ul class="service-features">
-            <li>Logo Design</li>
-            <li>2 Revisions</li>
-            <li>Poster Design</li>
-            <li>Source Files Included</li>
-          </ul>
-          <span class="service-price">From KSh 5,000</span>
-          <a href="#contact" class="service-btn">Get Started</a>
-        </div>
-
-        <div class="service-card service-card--featured">
-          <div class="service-badge">Most popular</div>
-          <div class="service-icon">❖</div>
-          <h3>Standard</h3>
-          <p class="service-subtitle">Great for growing brands</p>
-          <ul class="service-features">
-            <li>Everything in Basic</li>
-            <li>Full Brand Identity</li>
-            <li>Logo + Color Palette</li>
-            <li>5 Revisions</li>
-            <li>Brand Guidelines PDF</li>
-            <li>Logo Mockups</li>
-          </ul>
-          <span class="service-price">From KSh 10,000</span>
-          <a href="#contact" class="service-btn">Get Started</a>
-        </div>
-
-        <div class="service-card">
-          <div class="service-icon">✺</div>
-          <h3>Premium</h3>
-          <p class="service-subtitle">Full creative partnership</p>
-          <ul class="service-features">
-            <li>Everything in Standard</li>
-            <li>Videography &amp; Editing (stills + cuts)</li>
-            <li>Web / Portfolio Design</li>
-            <li>Unlimited Revisions</li>
-            <li>Priority Support</li>
-            <li>Social Media Kit</li>
-          </ul>
-          <span class="service-price">From KSh 15,000</span>
-          <a href="#contact" class="service-btn">Get Started</a>
-        </div>
-      </div>
-      <p class="services-note">
-        All tiers: M-Pesa friendly, 50% deposit to start. Game collabs &amp;
-        student rates <a href="#contact">ask me</a>.
-      </p>
-    </section>
-    END PRICES HIDDEN -->
-
     <!-- Process + FAQ -->
-    <section id="process" class="process-section" data-aos="fade-up">
+    <section id="process" class="process-section">
       <div class="glass process-card">
         <div class="section-title"><h3>How I Work</h3></div>
         <div class="process-grid">
@@ -1574,7 +1564,6 @@
             <p>
               50% M-Pesa deposit to start, balance on delivery. Pricing on
               request — <a href="#contact">ask me</a> for a quote.
-              <!-- PRICES HIDDEN: was "Prices in KSh — Basic from 5k, Standard 10k, Premium 15k." -->
             </p>
           </details>
           <details class="faq-item">
@@ -1603,7 +1592,7 @@
 
     <!-- Contact -->
     <section id="contact" class="contact-section">
-      <div class="glass contact-card" data-aos="fade-up">
+      <div class="glass contact-card">
         <div class="contact-mascot">
           <img
             src="./IMAGES/stasher-mascot.svg"
@@ -1628,9 +1617,9 @@
           >
             <div class="contact-icon-box">
               <img
-                src="https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/whatsapp.svg"
+                src="./IMAGES/icons/whatsapp.svg"
                 alt="WhatsApp"
-                style="filter: invert(1)"
+
               />
             </div>
             <span>WhatsApp</span>
@@ -1644,9 +1633,9 @@
           >
             <div class="contact-icon-box">
               <img
-                src="https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/instagram.svg"
+                src="./IMAGES/icons/instagram.svg"
                 alt="Instagram"
-                style="filter: invert(1)"
+
               />
             </div>
             <span>Instagram</span>
@@ -1660,9 +1649,9 @@
           >
             <div class="contact-icon-box">
               <img
-                src="https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/gmail.svg"
+                src="./IMAGES/icons/gmail.svg"
                 alt="Email"
-                style="filter: invert(1)"
+
               />
             </div>
             <span>Email</span>
@@ -1675,9 +1664,9 @@
           >
             <div class="contact-icon-box">
               <img
-                src="https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/linkedin.svg"
+                src="./IMAGES/icons/linkedin.svg"
                 alt="LinkedIn"
-                style="filter: invert(1)"
+
               />
             </div>
             <span>LinkedIn</span>
@@ -1690,9 +1679,9 @@
           >
             <div class="contact-icon-box">
               <img
-                src="https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/github.svg"
+                src="./IMAGES/icons/github.svg"
                 alt="GitHub"
-                style="filter: invert(1)"
+
               />
             </div>
             <span>GitHub</span>
@@ -1705,9 +1694,9 @@
           >
             <div class="contact-icon-box">
               <img
-                src="https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/discord.svg"
+                src="./IMAGES/icons/discord.svg"
                 alt="Discord"
-                style="filter: invert(1)"
+
               />
             </div>
             <span>Discord</span>
@@ -1731,7 +1720,6 @@
           <a href="#about">About</a>
           <a href="#lab">Labs</a>
           <a href="brand-kit.html">Brand Kit</a>
-          <!-- PRICES HIDDEN per feedback — uncomment to restore <a href="#services">Services</a> -->
           <a href="#process">FAQ</a>
           <a href="#contact">Contact</a>
         </div>
@@ -1743,228 +1731,338 @@
     </footer>
 
     <script>
-      // Set current year
-      document.getElementById("current-year").textContent =
-        new Date().getFullYear();
+      (function () {
+        "use strict";
 
-      if (window.AOS) AOS.init({ duration: 800, once: true, offset: 80 });
+        const year = document.getElementById("current-year");
+        if (year) year.textContent = new Date().getFullYear();
 
-      // Lightbox with captions + prev/next + counter + swipe
-      const overlay = document.getElementById("lightbox");
-      const lightboxImg = document.getElementById("lightbox-img");
-      const lightboxCaption = document.getElementById("lightbox-caption");
-      const lightboxCounter = document.getElementById("lightbox-counter");
-      const closeBtn = document.getElementById("lightbox-close");
-      const prevBtn = document.getElementById("lightbox-prev");
-      const nextBtn = document.getElementById("lightbox-next");
-      let galleryImgs = [];
-      let lightboxIndex = 0;
+        const progress = document.getElementById("progress-bar");
+        const backTop = document.getElementById("back-top");
 
-      function collectGallery() {
-        galleryImgs = Array.from(
-          document.querySelectorAll(".masonry-item img, .lab-card img"),
-        );
-      }
-      function openLightbox(src, alt, caption) {
-        collectGallery();
-        lightboxIndex = Math.max(
-          0,
-          galleryImgs.findIndex((im) => im.src === src),
-        );
-        showAt(lightboxIndex);
-        overlay.classList.add("active");
-        document.body.style.overflow = "hidden";
-      }
-      function showAt(i) {
-        if (!galleryImgs.length) collectGallery();
-        if (!galleryImgs.length) return;
-        lightboxIndex = (i + galleryImgs.length) % galleryImgs.length;
-        const im = galleryImgs[lightboxIndex];
-        lightboxImg.src = im.src;
-        lightboxImg.alt = im.alt || "Expanded portfolio artwork";
-        if (lightboxCaption)
-          lightboxCaption.textContent = im.dataset.caption || im.alt || "";
-        if (lightboxCounter)
-          lightboxCounter.textContent =
-            lightboxIndex + 1 + " / " + galleryImgs.length;
-      }
-      function closeLightbox() {
-        overlay.classList.remove("active");
-        document.body.style.overflow = "";
-      }
-
-      document
-        .querySelectorAll(".masonry-item img, .lab-card img")
-        .forEach((img) => {
-          img.style.cursor = "pointer";
-          img.addEventListener("click", (e) => {
-            if (img.closest("a")) e.preventDefault();
-            openLightbox(img.src, img.alt, img.dataset.caption);
-          });
-        });
-
-      closeBtn.addEventListener("click", closeLightbox);
-      if (prevBtn)
-        prevBtn.addEventListener("click", (e) => {
-          e.stopPropagation();
-          showAt(lightboxIndex - 1);
-        });
-      if (nextBtn)
-        nextBtn.addEventListener("click", (e) => {
-          e.stopPropagation();
-          showAt(lightboxIndex + 1);
-        });
-      overlay.addEventListener("click", (e) => {
-        if (e.target === overlay) closeLightbox();
-      });
-      document.addEventListener("keydown", (e) => {
-        if (!overlay.classList.contains("active")) return;
-        if (e.key === "Escape") closeLightbox();
-        if (e.key === "ArrowLeft") showAt(lightboxIndex - 1);
-        if (e.key === "ArrowRight") showAt(lightboxIndex + 1);
-      });
-      let touchX = null;
-      overlay.addEventListener(
-        "touchstart",
-        (e) => {
-          touchX = e.touches[0].clientX;
-        },
-        { passive: true },
-      );
-      overlay.addEventListener(
-        "touchend",
-        (e) => {
-          if (touchX === null) return;
-          const dx = e.changedTouches[0].clientX - touchX;
-          if (dx > 40) showAt(lightboxIndex - 1);
-          if (dx < -40) showAt(lightboxIndex + 1);
-          touchX = null;
-        },
-        { passive: true },
-      );
-
-      // Progress bar + back-to-top (additive)
-      const backTop = document.getElementById("back-top");
-      window.addEventListener(
-        "scroll",
-        () => {
-          const scrollTop = document.documentElement.scrollTop;
-          const scrollHeight =
-            document.documentElement.scrollHeight -
-            document.documentElement.clientHeight;
-          document.getElementById("progress-bar").style.width =
-            (scrollTop / scrollHeight) * 100 + "%";
+        function updateScrollUi() {
+          const scrollTop = window.scrollY || document.documentElement.scrollTop;
+          const scrollable =
+            document.documentElement.scrollHeight - window.innerHeight;
+          if (progress) {
+            progress.style.width =
+              (scrollable > 0 ? (scrollTop / scrollable) * 100 : 0) + "%";
+          }
           if (backTop) backTop.classList.toggle("show", scrollTop > 600);
-        },
-        { passive: true },
-      );
-      if (backTop)
-        backTop.addEventListener("click", () =>
-          window.scrollTo({ top: 0, behavior: "smooth" }),
-        );
+        }
 
-      // Count-up stats (respects existing numbers)
-      (function () {
-        const nums = document.querySelectorAll(".stat-number");
-        const io = new IntersectionObserver(
-          (entries) => {
-            entries.forEach((en) => {
-              if (!en.isIntersecting) return;
-              const el = en.target;
-              io.unobserve(el);
-              const raw = el.textContent.trim();
-              const target = parseInt(raw.replace(/\D/g, ""), 10);
-              if (isNaN(target)) return;
-              const suffix = raw.replace(/[0-9]/g, "");
-              let start = null;
-              function step(ts) {
-                if (!start) start = ts;
-                const p = Math.min(1, (ts - start) / 900);
-                el.textContent = Math.round(target * p) + suffix;
-                if (p < 1) requestAnimationFrame(step);
-              }
-              requestAnimationFrame(step);
+        window.addEventListener("scroll", updateScrollUi, { passive: true });
+        window.addEventListener("resize", updateScrollUi);
+        updateScrollUi();
+
+        if (backTop) {
+          backTop.addEventListener("click", () => {
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          });
+        }
+
+        // Lightbox
+        (function () {
+          const overlay = document.getElementById("lightbox");
+          const lightboxImg = document.getElementById("lightbox-img");
+          const lightboxCaption = document.getElementById("lightbox-caption");
+          const lightboxCounter = document.getElementById("lightbox-counter");
+          const closeBtn = document.getElementById("lightbox-close");
+          const prevBtn = document.getElementById("lightbox-prev");
+          const nextBtn = document.getElementById("lightbox-next");
+          if (!overlay || !lightboxImg) return;
+
+          let galleryImgs = [];
+          let lightboxIndex = 0;
+          let lastFocused = null;
+          let touchX = null;
+
+          function collectGallery() {
+            galleryImgs = Array.from(
+              document.querySelectorAll(
+                ".masonry-item img, .lab-card-media img",
+              ),
+            );
+          }
+
+          function showAt(index) {
+            if (!galleryImgs.length) collectGallery();
+            if (!galleryImgs.length) return;
+            lightboxIndex =
+              (index + galleryImgs.length) % galleryImgs.length;
+            const image = galleryImgs[lightboxIndex];
+            lightboxImg.src = image.currentSrc || image.src;
+            lightboxImg.alt = image.alt || "Expanded portfolio artwork";
+            if (lightboxCaption) {
+              lightboxCaption.textContent =
+                image.dataset.caption || image.alt || "";
+            }
+            if (lightboxCounter) {
+              lightboxCounter.textContent =
+                lightboxIndex + 1 + " / " + galleryImgs.length;
+            }
+          }
+
+          function openLightbox(trigger) {
+            const image = trigger.matches("img")
+              ? trigger
+              : trigger.querySelector("img");
+            if (!image) return;
+            collectGallery();
+            lightboxIndex = Math.max(
+              0,
+              galleryImgs.findIndex((item) => item === image),
+            );
+            lastFocused = trigger;
+            showAt(lightboxIndex);
+            overlay.classList.add("active");
+            overlay.setAttribute("aria-hidden", "false");
+            document.body.style.overflow = "hidden";
+            closeBtn.focus();
+          }
+
+          function closeLightbox() {
+            overlay.classList.remove("active");
+            overlay.setAttribute("aria-hidden", "true");
+            document.body.style.overflow = "";
+            if (lastFocused) lastFocused.focus();
+          }
+
+          document
+            .querySelectorAll(".masonry-item")
+            .forEach((item) => {
+              const image = item.querySelector("img");
+              if (!image) return;
+              item.tabIndex = 0;
+              item.setAttribute("role", "button");
+              item.setAttribute(
+                "aria-label",
+                "Expand " + (image.dataset.caption || image.alt || "artwork"),
+              );
+              item.addEventListener("click", () => openLightbox(image));
+              item.addEventListener("keydown", (event) => {
+                if (event.key !== "Enter" && event.key !== " ") return;
+                event.preventDefault();
+                openLightbox(image);
+              });
             });
-          },
-          { threshold: 0.6 },
-        );
-        nums.forEach((n) => io.observe(n));
-      })();
 
-      // Testimonial carousel with arrows + swipe (no dots)
-      (function () {
-        const track = document.getElementById("testi-track");
-        if (!track) return;
-        const cards = Array.from(track.querySelectorAll(".testimonial-card"));
-        const prev = document.getElementById("testi-prev");
-        const next = document.getElementById("testi-next");
-        function cardStep() {
-          const card = cards[0];
-          if (!card) return 320;
-          const gap = parseFloat(getComputedStyle(track).gap) || 20;
-          return card.getBoundingClientRect().width + gap;
-        }
-        if (prev)
-          prev.addEventListener("click", () =>
-            track.scrollBy({ left: -cardStep(), behavior: "smooth" }),
+          document
+            .querySelectorAll(".lab-card-media[data-lightbox]")
+            .forEach((trigger) => {
+              trigger.addEventListener("click", (event) => {
+                event.preventDefault();
+                openLightbox(trigger);
+              });
+            });
+
+          closeBtn.addEventListener("click", closeLightbox);
+          prevBtn.addEventListener("click", (event) => {
+            event.stopPropagation();
+            showAt(lightboxIndex - 1);
+          });
+          nextBtn.addEventListener("click", (event) => {
+            event.stopPropagation();
+            showAt(lightboxIndex + 1);
+          });
+          overlay.addEventListener("click", (event) => {
+            if (event.target === overlay) closeLightbox();
+          });
+
+          document.addEventListener("keydown", (event) => {
+            if (!overlay.classList.contains("active")) return;
+            if (event.key === "Escape") closeLightbox();
+            if (event.key === "ArrowLeft") showAt(lightboxIndex - 1);
+            if (event.key === "ArrowRight") showAt(lightboxIndex + 1);
+            if (event.key === "Tab") {
+              const focusable = [closeBtn, prevBtn, nextBtn];
+              const first = focusable[0];
+              const last = focusable[focusable.length - 1];
+              if (event.shiftKey && document.activeElement === first) {
+                event.preventDefault();
+                last.focus();
+              } else if (
+                !event.shiftKey &&
+                document.activeElement === last
+              ) {
+                event.preventDefault();
+                first.focus();
+              }
+            }
+          });
+
+          overlay.addEventListener(
+            "touchstart",
+            (event) => {
+              touchX = event.touches[0].clientX;
+            },
+            { passive: true },
           );
-        if (next)
-          next.addEventListener("click", () =>
-            track.scrollBy({ left: cardStep(), behavior: "smooth" }),
+
+          overlay.addEventListener(
+            "touchend",
+            (event) => {
+              if (touchX === null) return;
+              const delta = event.changedTouches[0].clientX - touchX;
+              if (delta > 40) showAt(lightboxIndex - 1);
+              if (delta < -40) showAt(lightboxIndex + 1);
+              touchX = null;
+            },
+            { passive: true },
           );
-        document.addEventListener("keydown", (e) => {
-          if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
-          const r = track.getBoundingClientRect();
-          const inView = r.top < window.innerHeight && r.bottom > 0;
-          if (!inView) return;
-          if (e.key === "ArrowLeft")
-            track.scrollBy({ left: -cardStep(), behavior: "smooth" });
-          if (e.key === "ArrowRight")
-            track.scrollBy({ left: cardStep(), behavior: "smooth" });
-        });
+        })();
+
+        // Count-up stats
+        (function () {
+          const nums = document.querySelectorAll(".stat-number");
+          if (!nums.length || !("IntersectionObserver" in window)) return;
+          const io = new IntersectionObserver(
+            (entries) => {
+              entries.forEach((entry) => {
+                if (!entry.isIntersecting) return;
+                const el = entry.target;
+                io.unobserve(el);
+                const raw = el.textContent.trim();
+                const target = parseInt(raw.replace(/\D/g, ""), 10);
+                if (isNaN(target)) return;
+                const suffix = raw.replace(/[0-9]/g, "");
+                let start = null;
+                function step(timestamp) {
+                  if (!start) start = timestamp;
+                  const progress = Math.min(1, (timestamp - start) / 900);
+                  el.textContent = Math.round(target * progress) + suffix;
+                  if (progress < 1) requestAnimationFrame(step);
+                }
+                requestAnimationFrame(step);
+              });
+            },
+            { threshold: 0.6 },
+          );
+          nums.forEach((num) => io.observe(num));
+        })();
+
+        // Testimonial carousel
+        (function () {
+          const track = document.getElementById("testi-track");
+          if (!track) return;
+          const cards = Array.from(
+            track.querySelectorAll(".testimonial-card"),
+          );
+          const prev = document.getElementById("testi-prev");
+          const next = document.getElementById("testi-next");
+
+          function cardStep() {
+            const card = cards[0];
+            if (!card) return 320;
+            const gap = parseFloat(getComputedStyle(track).gap) || 20;
+            return card.getBoundingClientRect().width + gap;
+          }
+
+          if (prev) {
+            prev.addEventListener("click", () => {
+              track.scrollBy({ left: -cardStep(), behavior: "smooth" });
+            });
+          }
+          if (next) {
+            next.addEventListener("click", () => {
+              track.scrollBy({ left: cardStep(), behavior: "smooth" });
+            });
+          }
+          document.addEventListener("keydown", (event) => {
+            if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+            if (document.getElementById("lightbox")?.classList.contains("active")) {
+              return;
+            }
+            const rect = track.getBoundingClientRect();
+            const inView = rect.top < window.innerHeight && rect.bottom > 0;
+            if (!inView) return;
+            if (event.key === "ArrowLeft") {
+              track.scrollBy({ left: -cardStep(), behavior: "smooth" });
+            } else {
+              track.scrollBy({ left: cardStep(), behavior: "smooth" });
+            }
+          });
+        })();
+
+        // Active nav highlight
+        (function () {
+          const sections = Array.from(document.querySelectorAll("section[id]"));
+          const navLinks = Array.from(document.querySelectorAll(".nav-links a"));
+          if (!sections.length || !navLinks.length) return;
+
+          if ("IntersectionObserver" in window) {
+            const io = new IntersectionObserver(
+              (entries) => {
+                entries.forEach((entry) => {
+                  if (!entry.isIntersecting) return;
+                  navLinks.forEach((link) => {
+                    link.classList.toggle(
+                      "active",
+                      link.getAttribute("href") === "#" + entry.target.id,
+                    );
+                  });
+                });
+              },
+              { rootMargin: "-35% 0px -55% 0px", threshold: 0 },
+            );
+            sections.forEach((section) => io.observe(section));
+          } else {
+            window.addEventListener(
+              "scroll",
+              () => {
+                let current = "";
+                sections.forEach((section) => {
+                  if (window.scrollY >= section.offsetTop - 200) {
+                    current = section.id;
+                  }
+                });
+                navLinks.forEach((link) => {
+                  link.classList.toggle(
+                    "active",
+                    link.getAttribute("href") === "#" + current,
+                  );
+                });
+              },
+              { passive: true },
+            );
+          }
+        })();
+
+        // Mobile menu
+        (function () {
+          const hamburger = document.getElementById("hamburger");
+          const dropdown = document.getElementById("dropdown-menu");
+          if (!hamburger || !dropdown) return;
+
+          function setMenu(open) {
+            dropdown.classList.toggle("active", open);
+            dropdown.setAttribute("aria-hidden", String(!open));
+            hamburger.setAttribute("aria-expanded", String(open));
+          }
+
+          hamburger.addEventListener("click", (event) => {
+            event.stopPropagation();
+            setMenu(!dropdown.classList.contains("active"));
+          });
+
+          dropdown.addEventListener("click", (event) => {
+            if (event.target.closest("a")) setMenu(false);
+          });
+
+          document.addEventListener("click", (event) => {
+            if (!dropdown.contains(event.target) && event.target !== hamburger) {
+              setMenu(false);
+            }
+          });
+
+          document.addEventListener("keydown", (event) => {
+            if (event.key === "Escape" && dropdown.classList.contains("active")) {
+              setMenu(false);
+              hamburger.focus();
+            }
+          });
+        })();
       })();
-
-      // Active nav highlight
-      const sections = document.querySelectorAll("section[id]");
-      const navLinks = document.querySelectorAll(".nav-links a");
-
-      window.addEventListener("scroll", () => {
-        let current = "";
-        sections.forEach((section) => {
-          if (window.scrollY >= section.offsetTop - 200) {
-            current = section.getAttribute("id");
-          }
-        });
-        navLinks.forEach((link) => {
-          link.classList.remove("active");
-          if (link.getAttribute("href") === "#" + current) {
-            link.classList.add("active");
-          }
-        });
-      });
-
-      // Hamburger dropdown
-      const hamburger = document.getElementById("hamburger");
-      const dropdownMenu = document.getElementById("dropdown-menu");
-
-      hamburger.addEventListener("click", (e) => {
-        e.stopPropagation();
-        dropdownMenu.classList.toggle("active");
-        hamburger.setAttribute(
-          "aria-expanded",
-          dropdownMenu.classList.contains("active"),
-        );
-      });
-
-      document.addEventListener("click", (e) => {
-        if (!dropdownMenu.contains(e.target) && e.target !== hamburger) {
-          dropdownMenu.classList.remove("active");
-        }
-      });
-
-      function closeDropdown() {
-        dropdownMenu.classList.remove("active");
-      }
     </script>
   </body>
 </html>

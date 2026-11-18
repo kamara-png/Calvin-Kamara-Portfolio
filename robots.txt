@@ -1,3 +1,4 @@
 User-agent: *
 Allow: /
-Sitemap: sitemap.xml
+
+Sitemap: https://kamara-png.github.io/Calvin-Kamara-Portfolio/sitemap.xml

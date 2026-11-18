@@ -2,7 +2,11 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <meta name="color-scheme" content="dark" />
     <meta
       name="description"
       content="Porsche realism redesign — Blender 3D case study by Calvin Kamara: modeling, materials, lighting and renders."
@@ -16,7 +20,8 @@
       content="Blender 3D car study: proportion blocking, PBR materials, HDRI + studio lighting, hero renders."
     />
     <meta property="og:type" content="article" />
-    <meta property="og:image" content="./IMAGES/porsche 3d model.jpg" />
+    <meta property="og:url" content="https://kamara-png.github.io/Calvin-Kamara-Portfolio/project-details.html" />
+    <meta property="og:image" content="https://kamara-png.github.io/Calvin-Kamara-Portfolio/IMAGES/porsche%203d%20model.jpg" />
     <meta name="theme-color" content="#17212b" />
     <script type="application/ld+json">
       {
@@ -32,17 +37,13 @@
         ]
       }
     </script>
-    <title>Porsche - Realism Redesign | Calvin Kamara</title>
+    <title>Porsche Realism Redesign | Calvin Kamara</title>
     <link rel="icon" type="image/png" sizes="32x32" href="./IMAGES/favicon-32.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="./IMAGES/favicon-192.png" />
     <link rel="apple-touch-icon" href="./IMAGES/apple-touch-icon.png" />
+    <link rel="stylesheet" href="fonts.css" />
     <link rel="stylesheet" href="style.css" />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap"
-      rel="stylesheet"
-    />
-    <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css" />
-    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+      <link rel="canonical" href="https://kamara-png.github.io/Calvin-Kamara-Portfolio/project-details.html" />
   </head>
   <body>
     <div id="progress-bar"></div>
@@ -53,6 +54,7 @@
       role="dialog"
       aria-modal="true"
       aria-label="Image viewer"
+      aria-hidden="true"
     >
       <button
         class="lightbox-close"
@@ -65,6 +67,7 @@
         class="lightbox-nav lightbox-prev"
         id="lightbox-prev"
         aria-label="Previous image"
+        hidden
       >
         &#8592;
       </button>
@@ -72,6 +75,7 @@
         class="lightbox-nav lightbox-next"
         id="lightbox-next"
         aria-label="Next image"
+        hidden
       >
         &#8594;
       </button>
@@ -79,7 +83,6 @@
         <img
           class="lightbox-img"
           id="lightbox-img"
-          src=""
           alt="Expanded case study render"
         />
         <figcaption class="lightbox-caption" id="lightbox-caption"></figcaption>
@@ -92,10 +95,9 @@
     <main class="project-page">
       <article
         class="glass project-details-card project-page-card"
-        data-aos="fade-up"
       >
         <p class="project-kicker">Project case study</p>
-        <h1>Porsche Redesign</h1>
+        <h1>Porsche Realism Redesign</h1>
         <p class="project-intro">
           A detailed 3D modeling study focused on realistic materials, lighting,
           and presentation for a luxury car concept.
@@ -162,7 +164,6 @@
 
         <div class="case-nav">
           <a class="project-page-back" href="index.html#lab">← Back to Labs</a>
-          <a class="project-page-back" href="tendo-case-study.html">← Previous: Tendo</a>
           <a class="project-page-back" href="budgeter-case-study.html">Next: Budgeter →</a>
         </div>
       </article>
@@ -190,7 +191,6 @@
     <script>
       document.getElementById("current-year").textContent =
         new Date().getFullYear();
-      if (window.AOS) AOS.init({ duration: 800, once: true, offset: 80 });
       // Progress + back-to-top
       const backTop = document.getElementById("back-top");
       window.addEventListener(
@@ -224,19 +224,16 @@
           if (cap) cap.textContent = hero.dataset.caption || hero.alt;
           if (cnt) cnt.textContent = "1 / 1";
           overlay.classList.add("active");
+          overlay.setAttribute("aria-hidden", "false");
           document.body.style.overflow = "hidden";
         }
         function close() {
           overlay.classList.remove("active");
+          overlay.setAttribute("aria-hidden", "true");
           document.body.style.overflow = "";
         }
         hero.style.cursor = "zoom-in";
         hero.addEventListener("click", open);
-        document
-          .getElementById("lightbox-close")
-          .addEventListener("click", close);
-        document.getElementById("lightbox-prev").style.display = "none";
-        document.getElementById("lightbox-next").style.display = "none";
         overlay.addEventListener("click", (e) => {
           if (e.target === overlay) close();
         });
