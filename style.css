@@ -2582,6 +2582,39 @@ summary:focus-visible,
   margin-top: 8px;
 }
 
+.lab-card-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: auto;
+}
+
+.lab-card-btns .project-open-btn {
+  align-self: center;
+  margin-top: 0;
+}
+
+.lab-card-thumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 4px;
+}
+
+.lab-card-thumbs a {
+  flex: 1 1 0;
+  display: block;
+  overflow: hidden;
+  border-radius: 14px;
+}
+
+.lab-card-thumbs img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
 .lab-card .project-open-btn:hover,
 .lab-card .project-open-btn:focus-visible {
   background: rgba(255, 255, 255, 0.16);
@@ -2673,6 +2706,20 @@ summary:focus-visible,
     align-self: stretch;
     justify-content: center;
     margin-top: 8px;
+  }
+
+  .lab-card-btns .project-open-btn {
+    align-self: stretch;
+    justify-content: center;
+    margin-top: 0;
+  }
+
+  .lab-card-thumbs {
+    flex-direction: column;
+  }
+
+  .lab-card-thumbs a {
+    flex: 1 1 auto;
   }
 
   .lab-media-action {
