@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <meta name="color-scheme" content="dark" />
+    <meta
+      name="description"
+      content="Stash - a fast, controller-friendly Windows game launcher case study by Calvin Kamara: Tauri, React, Rust and SQLite, with artwork, playtime tracking and news, all local-first."
+    />
+    <meta
+      property="og:title"
+      content="Stash - Windows Game Launcher | Calvin Kamara"
+    />
+    <meta
+      property="og:description"
+      content="Desktop app case study: a local-first game launcher with SteamGridDB artwork, playtime tracking, collections and Big Picture mode, built with Tauri / React / Rust."
+    />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://kamara-png.github.io/Calvin-Kamara-Portfolio/stash-case-study.html" />
+    <meta property="og:image" content="https://kamara-png.github.io/Calvin-Kamara-Portfolio/IMAGES/stash-home.webp" />
+    <meta name="theme-color" content="#17212b" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "CreativeWork",
+        "name": "Stash - Windows Game Launcher",
+        "creator": { "@type": "Person", "name": "Calvin Kamara" },
+        "about": [
+          "Tauri",
+          "React",
+          "Rust",
+          "SQLite",
+          "Controller UX",
+          "Desktop app design"
+        ]
+      }
+    </script>
+    <title>Stash - Windows Game Launcher | Calvin Kamara</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="./IMAGES/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="./IMAGES/favicon-192.png" />
+    <link rel="apple-touch-icon" href="./IMAGES/apple-touch-icon.png" />
+    <link rel="stylesheet" href="fonts.css" />
+    <link rel="stylesheet" href="style.css" />
+      <link rel="canonical" href="https://kamara-png.github.io/Calvin-Kamara-Portfolio/stash-case-study.html" />
+  </head>
+  <body>
+    <div id="progress-bar"></div>
+
+    <div
+      class="lightbox-overlay"
+      id="lightbox"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Image viewer"
+      aria-hidden="true"
+    >
+      <button
+        class="lightbox-close"
+        id="lightbox-close"
+        aria-label="Close viewer"
+      >
+        &times;
+      </button>
+      <button
+        class="lightbox-nav lightbox-prev"
+        id="lightbox-prev"
+        aria-label="Previous image"
+        hidden
+      >
+        &#8592;
+      </button>
+      <button
+        class="lightbox-nav lightbox-next"
+        id="lightbox-next"
+        aria-label="Next image"
+        hidden
+      >
+        &#8594;
+      </button>
+      <figure class="lightbox-figure">
+        <img
+          class="lightbox-img"
+          id="lightbox-img"
+          alt="Expanded case study render"
+        />
+        <figcaption class="lightbox-caption" id="lightbox-caption"></figcaption>
+        <div class="lightbox-meta">
+          <span class="lightbox-counter" id="lightbox-counter"></span>
+        </div>
+      </figure>
+    </div>
+
+    <main class="project-page">
+      <article
+        class="glass project-details-card project-page-card"
+      >
+        <p class="project-kicker">Project case study</p>
+        <h1>Stash</h1>
+        <p class="project-intro">
+          A fast, beautiful, controller-friendly game launcher for Windows,
+          built with Tauri, React and Rust. Stash does not sell, download or
+          install games — you add games already on your PC, and it handles
+          the artwork, launching, playtime tracking and news. No account, no
+          cloud, everything stored locally on the machine.
+        </p>
+
+        <div class="case-hero">
+          <img
+            id="case-hero-img"
+            src="./IMAGES/stash-home.webp"
+            alt="Stash Big Art home screen with the selected game's artwork filling the background and a carousel of game covers along the bottom"
+            loading="eager"
+            fetchpriority="high"
+            data-caption="Stash — Big Art home. Click to expand."
+          />
+        </div>
+
+        <div class="project-detail-grid">
+          <div>
+            <h2>Overview</h2>
+            <p>
+              Launchers usually pull you into a store. Stash is the opposite:
+              a personal library for games you already own, presented like
+              Steam Big Picture. The selected game's art fills the screen,
+              a carousel of covers sits along the bottom, and the whole
+              thing can be driven end-to-end with a controller, keyboard or
+              mouse — from the couch, ten feet away.
+            </p>
+          </div>
+
+          <div>
+            <h2>Key features</h2>
+            <ul>
+              <li>Add games from an .exe, a .lnk shortcut or a Steam URL</li>
+              <li>Import scanner that finds games from Steam, Epic and folders</li>
+              <li>Artwork from SteamGridDB — cover, banner, hero and logo</li>
+              <li>Playtime tracking with a 14-day activity chart per game</li>
+              <li>Collections, tags, completion status, ratings and notes</li>
+              <li>Launch presets, automatic save backups and backup bundles</li>
+              <li>Stats page with totals and a random backlog pick</li>
+              <li>Per-game news, Steam trailers and optional Steam achievements</li>
+              <li>Controller navigation, Big Picture mode and a tray icon</li>
+            </ul>
+          </div>
+
+          <div>
+            <h2>Tech stack</h2>
+            <p>
+              Tauri 2 with a React 19 / TypeScript frontend and a Rust
+              backend. State lives in SQLite (WAL mode) on the device,
+              fetched through TanStack Query; the SteamGridDB key is kept in
+              Windows Credential Manager, and the installer self-updates
+              through signed GitHub Releases.
+            </p>
+            <div class="about-tags">
+              <span class="project-tag">Tauri</span>
+              <span class="project-tag">React</span>
+              <span class="project-tag">Rust</span>
+              <span class="project-tag">SQLite</span>
+            </div>
+          </div>
+
+          <div>
+            <h2>Architecture</h2>
+            <p>
+              The React UI (HashRouter pages for Home, Library, Game, News,
+              Stats and Settings) only talks to the backend through a typed
+              <code>invoke</code> wrapper. Rust owns the database, process
+              tracking, artwork and news fetching, backups and the tray —
+              the only outbound requests go to SteamGridDB, Steam and
+              Google News. A focus registry gives every page the same
+              controller, keyboard and mouse navigation model.
+            </p>
+          </div>
+
+          <div>
+            <h2>Design system</h2>
+            <p>
+              Near-black surfaces with a single white accent, so the game
+              artwork itself carries all the colour. The focused tile's
+              highlight ring is deliberately oversized — on a TV, "what's
+              selected" has to read at a glance. The white mark (a gamepad
+              in a box — your stash of games) is the same logo used in the
+              title bar, favicon and installer.
+            </p>
+          </div>
+
+          <div>
+            <h2>Challenges &amp; learnings</h2>
+            <p>
+              Playtime is harder than it looks: sessions have to survive
+              Stash being closed mid-game, a PC sleeping mid-session, or a
+              game launched through another launcher. Stash recovers
+              interrupted sessions on restart, stops the clock while the PC
+              sleeps, and refuses to add the same executable twice.
+              Controller-first focus — spatial navigation across grids,
+              modals and an on-screen keyboard — was the other big piece.
+            </p>
+          </div>
+
+          <div>
+            <h2>Roadmap</h2>
+            <ul>
+              <li>Emulation / ROM support — deliberately deferred, not forgotten</li>
+            </ul>
+          </div>
+
+          <div>
+            <h2>Status &amp; deliverables</h2>
+            <p>
+              Shipped as v0.3.3 for Windows 10/11 (x64) with an NSIS
+              installer, signed auto-updates and a unit-tested frontend and
+              Rust backend. Screenshots are captured from the real app and
+              library. Source and the installer build are available on
+              request.
+            </p>
+          </div>
+        </div>
+
+        <div class="case-hero">
+          <img
+            src="./IMAGES/stash-library.webp"
+            alt="Stash library grid showing Hollow Knight, Need For Speed Rivals and Fortnite covers with sort and collection filters"
+            loading="lazy"
+            data-caption="Stash — library grid"
+          />
+          <img
+            src="./IMAGES/stash-game.webp"
+            alt="Stash game page for Hollow Knight with hero artwork, play button and playtime details"
+            loading="lazy"
+            data-caption="Stash — game page"
+          />
+        </div>
+
+        <div class="case-nav">
+          <a class="project-page-back" href="index.html#lab">← Back to Labs</a>
+          <a class="project-page-back" href="tendo-case-study.html">← Tendo</a>
+          <a class="project-page-back" href="project-details.html">Next: Porsche →</a>
+        </div>
+      </article>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-inner">
+        <div class="footer-links">
+          <a href="index.html#about">About</a>
+          <a href="index.html#lab">Labs</a>
+          <a href="brand-kit.html">Brand Kit</a>
+          <a href="index.html#contact">Contact</a>
+        </div>
+        <p>
+          © <span id="current-year"></span> Calvin Kamara • STASHER / ckay.png •
+          Nairobi, Kenya / remote worldwide.
+        </p>
+      </div>
+    </footer>
+
+    <button class="back-top" id="back-top" aria-label="Back to top">
+      &#8593;
+    </button>
+
+    <script>
+      document.getElementById("current-year").textContent =
+        new Date().getFullYear();
+      // Progress + back-to-top
+      const backTop = document.getElementById("back-top");
+      window.addEventListener(
+        "scroll",
+        () => {
+          const st = document.documentElement.scrollTop;
+          const sh =
+            document.documentElement.scrollHeight -
+            document.documentElement.clientHeight;
+          const bar = document.getElementById("progress-bar");
+          if (bar) bar.style.width = (st / sh) * 100 + "%";
+          if (backTop) backTop.classList.toggle("show", st > 600);
+        },
+        { passive: true },
+      );
+      if (backTop)
+        backTop.addEventListener("click", () =>
+          window.scrollTo({ top: 0, behavior: "smooth" }),
+        );
+      // Single-image lightbox for hero
+      (function () {
+        const overlay = document.getElementById("lightbox");
+        const img = document.getElementById("lightbox-img");
+        const cap = document.getElementById("lightbox-caption");
+        const cnt = document.getElementById("lightbox-counter");
+        const hero = document.getElementById("case-hero-img");
+        if (!overlay || !hero) return;
+        function open() {
+          img.src = hero.src;
+          img.alt = hero.alt;
+          if (cap) cap.textContent = hero.dataset.caption || hero.alt;
+          if (cnt) cnt.textContent = "1 / 1";
+          overlay.classList.add("active");
+          overlay.setAttribute("aria-hidden", "false");
+          document.body.style.overflow = "hidden";
+        }
+        function close() {
+          overlay.classList.remove("active");
+          overlay.setAttribute("aria-hidden", "true");
+          document.body.style.overflow = "";
+        }
+        hero.style.cursor = "zoom-in";
+        hero.addEventListener("click", open);
+        overlay.addEventListener("click", (e) => {
+          if (e.target === overlay) close();
+        });
+        document.addEventListener("keydown", (e) => {
+          if (e.key === "Escape") close();
+        });
+      })();
+    </script>
+  </body>
+</html>
