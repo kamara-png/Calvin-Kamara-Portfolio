@@ -103,7 +103,7 @@
         <p class="project-intro">
           A fast, beautiful, controller-friendly game launcher for Windows,
           built with Tauri, React and Rust. Stash does not sell, download or
-          install games — you add games already on your PC, and it handles
+          install games instead, you add games already on your PC, and it handles
           the artwork, launching, playtime tracking and news. No account, no
           cloud, everything stored locally on the machine.
         </p>
@@ -115,7 +115,7 @@
             alt="Stash Big Art home screen with the selected game's artwork filling the background and a carousel of game covers along the bottom"
             loading="eager"
             fetchpriority="high"
-            data-caption="Stash — Big Art home. Click to expand."
+            data-caption="Stash - Big Art home. Click to expand."
           />
         </div>
 
@@ -128,7 +128,7 @@
               Steam Big Picture. The selected game's art fills the screen,
               a carousel of covers sits along the bottom, and the whole
               thing can be driven end-to-end with a controller, keyboard or
-              mouse — from the couch, ten feet away.
+              mouse - from the couch, ten feet away.
             </p>
           </div>
 
@@ -137,7 +137,7 @@
             <ul>
               <li>Add games from an .exe, a .lnk shortcut or a Steam URL</li>
               <li>Import scanner that finds games from Steam, Epic and folders</li>
-              <li>Artwork from SteamGridDB — cover, banner, hero and logo</li>
+              <li>Artwork from SteamGridDB - cover, banner, hero and logo</li>
               <li>Playtime tracking with a 14-day activity chart per game</li>
               <li>Collections, tags, completion status, ratings and notes</li>
               <li>Launch presets, automatic save backups and backup bundles</li>
@@ -170,7 +170,7 @@
               The React UI (HashRouter pages for Home, Library, Game, News,
               Stats and Settings) only talks to the backend through a typed
               <code>invoke</code> wrapper. Rust owns the database, process
-              tracking, artwork and news fetching, backups and the tray —
+              tracking, artwork and news fetching, backups and the tray icon. The frontend is a single-page app, so
               the only outbound requests go to SteamGridDB, Steam and
               Google News. A focus registry gives every page the same
               controller, keyboard and mouse navigation model.
@@ -182,37 +182,37 @@
             <p>
               Near-black surfaces with a single white accent, so the game
               artwork itself carries all the colour. The focused tile's
-              highlight ring is deliberately oversized — on a TV, "what's
+              highlight ring is deliberately oversized - on a TV, "what's
               selected" has to read at a glance. The white mark (a gamepad
-              in a box — your stash of games) is the same logo used in the
+              in a box - your stash of games) is the same logo used in the
               title bar, favicon and installer.
             </p>
           </div>
 
           <div>
-            <h2>Challenges &amp; learnings</h2>
+            <h2>Challenges & learnings</h2>
             <p>
               Playtime is harder than it looks: sessions have to survive
               Stash being closed mid-game, a PC sleeping mid-session, or a
               game launched through another launcher. Stash recovers
               interrupted sessions on restart, stops the clock while the PC
               sleeps, and refuses to add the same executable twice.
-              Controller-first focus — spatial navigation across grids,
-              modals and an on-screen keyboard — was the other big piece.
+              Controller-first focus - spatial navigation across grids,
+              modals and an on-screen keyboard - was the other big piece.
             </p>
           </div>
 
           <div>
             <h2>Roadmap</h2>
             <ul>
-              <li>Emulation / ROM support — deliberately deferred, not forgotten</li>
+              <li>Emulation / ROM support - deliberately deferred, not forgotten</li>
             </ul>
           </div>
 
           <div>
-            <h2>Status &amp; deliverables</h2>
+            <h2>Status & deliverables</h2>
             <p>
-              Shipped as v0.3.3 for Windows 10/11 (x64) with an NSIS
+              Shipped for Windows 10/11 (x64) with an NSIS
               installer, signed auto-updates and a unit-tested frontend and
               Rust backend. Screenshots are captured from the real app and
               library. Source and the installer build are available on
@@ -226,20 +226,20 @@
             src="./IMAGES/stash-library.webp"
             alt="Stash library grid showing Hollow Knight, Need For Speed Rivals and Fortnite covers with sort and collection filters"
             loading="lazy"
-            data-caption="Stash — library grid"
+            data-caption="Stash - library grid"
           />
           <img
             src="./IMAGES/stash-game.webp"
             alt="Stash game page for Hollow Knight with hero artwork, play button and playtime details"
             loading="lazy"
-            data-caption="Stash — game page"
+            data-caption="Stash - game page"
           />
         </div>
 
         <div class="case-nav">
-          <a class="project-page-back" href="index.html#lab">← Back to Labs</a>
-          <a class="project-page-back" href="tendo-case-study.html">← Tendo</a>
-          <a class="project-page-back" href="project-details.html">Next: Porsche →</a>
+          <a class="project-page-back" href="index.html#lab">Back to Labs</a>
+          <a class="project-page-back" href="tendo-case-study.html">Tendo</a>
+          <a class="project-page-back" href="project-details.html">Next: Porsche Design</a>
         </div>
       </article>
     </main>
